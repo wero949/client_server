@@ -34,7 +34,7 @@
 | 2. Jeu de données de test              | 6 / 6 |
 | 3. Saisie des tournées                 | 5 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
-| 5. Pannes et disponibilité             | 0 / 5 |
+| 5. Pannes et disponibilité             | 5 / 5 |
 | 6. Salaire des livreurs                | 0 / 7 |
 | 7. Application web (Flight MVC)        | 0 / 7 |
 | 8. Finalisation                        | 0 / 5 |
@@ -106,11 +106,11 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie d'une période de panne pour une moto |  | À faire |  |
-| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date) |  | À faire |  |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |  | À faire |  |
-| [ ] | Cas testé : panne à cheval sur deux mois |  | À faire |  |
-| [ ] | Résultats vérifiés à la main sur un exemple |  | À faire |  |
+| [x] | Saisie d'une période de panne pour une moto |  | Fait | `/pannes` ; refuse les périodes qui se chevauchent |
+| [x] | 1. Motos disponibles à une date donnée (non en panne à cette date) |  | Fait | `/pannes/disponibles` |
+| [x] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |  | Fait | `/pannes/taux` ; plafonné à 100 % |
+| [x] | Cas testé : panne à cheval sur deux mois |  | Fait | 9012 TBC : nov. 5 j → 20 % ; déc. 2 j → 8 % |
+| [x] | Résultats vérifiés à la main sur un exemple |  | Fait | 26→30/11 = 5 j (5/25 = 20 %), 01→02/12 = 2 j (2/25 = 8 %) |
 
 ## 6. Salaire des livreurs
 
@@ -159,4 +159,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | `insert_data.sql` : 442 tournées sur 2 mois, pannes | Données cohérentes avec les pannes et les affectations | Saisie des tournées |
 | 2026-12-14 | Formulaire de saisie + contrôles | Règle « pas de changement de moto en cours de journée » | Requêtes de bénéfices |
 | 2026-12-14 | Requêtes 1 à 4 et leurs pages | Ex æquo des tournées les plus rentables → `RANK()` | Pannes et disponibilité |
+| 2026-12-14 | Pannes, disponibilité, taux mensuel | Panne à cheval sur deux mois → recouvrement avec le mois | Salaires |
 | | | | |

@@ -2,8 +2,9 @@
 $titre = $titre ?? 'Coopérative moto';
 $actif = $actif ?? '';
 $menu = [
-  'Saisie' => [['tournees', '/tournees', 'Tournées']],
+  'Saisie' => [['tournees', '/tournees', 'Tournées'], ['pannes', '/pannes', 'Pannes']],
   'Rapports' => [['motos-jour', '/rapports/motos-par-jour', 'Motos par jour'], ['benef-moto', '/rapports/benefice-moto', 'Bénéfice / moto'], ['benef-jour', '/rapports/benefice-jour', 'Bénéfice / jour'], ['rentables', '/rapports/rentables', 'Tournées rentables']],
+  'Pannes' => [['dispo', '/pannes/disponibles', 'Motos disponibles'], ['taux', '/pannes/taux', 'Taux de pannes']],
 ];
 $ok = $_SESSION['ok'] ?? null;
 $errors = $_SESSION['errors'] ?? [];
