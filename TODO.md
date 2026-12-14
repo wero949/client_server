@@ -30,7 +30,7 @@
 | Partie                                 | Progression (cases cochées / total) |
 | -------------------------------------- | ----------------------------------- |
 | 0. Préparation                         | 4 / 6 |
-| 1. Conception de la base               | 0 / 8 |
+| 1. Conception de la base               | 8 / 8 |
 | 2. Jeu de données de test              | 0 / 6 |
 | 3. Saisie des tournées                 | 0 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
@@ -56,14 +56,14 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |  | À faire |  |
-| [ ] | Modèle conceptuel de données (MCD) dessiné |  | À faire |  |
-| [ ] | Modèle logique de données (MLD) rédigé |  | À faire |  |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison |  | À faire |  |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |  | À faire |  |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |  | À faire |  |
-| [ ] | Table des pannes de moto (date de début, date de fin) |  | À faire |  |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |  | À faire |  |
+| [x] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |  | Fait | `docs/MLD.md` |
+| [x] | Modèle conceptuel de données (MCD) dessiné |  | Fait | `docs/schema.png` (source `docs/schema.mmd`) |
+| [x] | Modèle logique de données (MLD) rédigé |  | Fait | `docs/MLD.md` |
+| [x] | Tables de référence : motos, livreurs, dépôts, zones de livraison |  | Fait | `moto`, `livreur`, `depot`, `zone` |
+| [x] | Distance en km définie par couple (dépôt de départ, zone de livraison) |  | Fait | table `distance` ; km effectués = 2 × distance (A/R) |
+| [x] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |  | Fait | moto + livreur via `affectation` (1 moto = 1 livreur par jour) |
+| [x] | Table des pannes de moto (date de début, date de fin) |  | Fait | table `panne` |
+| [x] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |  | Fait | `versement_minimum`, `taux_salaire` avec `date_effet` |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt → `docs/schema.png`, `database/create_tables.sql`.
 
@@ -155,4 +155,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | Date | Travail réalisé | Difficultés rencontrées | Prochaine étape |
 |---|---|---|---|
 | 2026-12-14 | Projet Flight installé, structure MVC, connexion SQLite testée | SGBD : SQLite (projet fourni) au lieu de MySQL/PostgreSQL | Partie 1 : conception de la base |
+| 2026-12-14 | Schéma, `create_tables.sql`, MCD, MLD | Modéliser « le livreur change de moto d'un jour à l'autre » → table `affectation` | Jeu de données de test |
 | | | | |

@@ -1,0 +1,45 @@
+erDiagram
+    MOTO ||--o{ AFFECTATION : "est utilisée"
+    LIVREUR ||--o{ AFFECTATION : "conduit"
+    AFFECTATION ||--|{ TOURNEE : "regroupe"
+    DEPOT ||--o{ DISTANCE : "départ"
+    ZONE ||--o{ DISTANCE : "arrivée"
+    DISTANCE ||--o{ TOURNEE : "définit le trajet"
+    MOTO ||--o{ PANNE : "subit"
+    MOTO ||--o{ VERSEMENT_MINIMUM : "a (historisé)"
+    MOTO { int id PK
+           string immatriculation UK
+           string modele }
+    LIVREUR { int id PK
+              string nom
+              string prenom }
+    DEPOT { int id PK
+            string nom UK }
+    ZONE { int id PK
+           string nom UK }
+    DISTANCE { int depot_id PK,FK
+               int zone_id PK,FK
+               real distance_km }
+    AFFECTATION { int id PK
+                  date jour
+                  int moto_id FK
+                  int livreur_id FK }
+    TOURNEE { int id PK
+              int affectation_id FK
+              int depot_id FK
+              int zone_id FK
+              datetime debut
+              datetime fin
+              int recette
+              int carburant }
+    PANNE { int id PK
+            int moto_id FK
+            date date_debut
+            date date_fin
+            string motif }
+    TAUX_SALAIRE { date date_effet PK
+                   real taux_haut
+                   real taux_bas }
+    VERSEMENT_MINIMUM { int moto_id PK,FK
+                        date date_effet PK
+                        int montant }
