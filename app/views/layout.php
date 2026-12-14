@@ -1,7 +1,9 @@
 <?php
 $titre = $titre ?? 'Coopérative moto';
 $actif = $actif ?? '';
-$menu = [];
+$menu = [
+  'Saisie' => [['tournees', '/tournees', 'Tournées']],
+];
 $ok = $_SESSION['ok'] ?? null;
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['ok'], $_SESSION['errors']);

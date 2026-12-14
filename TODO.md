@@ -32,7 +32,7 @@
 | 0. Préparation                         | 4 / 6 |
 | 1. Conception de la base               | 8 / 8 |
 | 2. Jeu de données de test              | 6 / 6 |
-| 3. Saisie des tournées                 | 0 / 5 |
+| 3. Saisie des tournées                 | 5 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
 | 5. Pannes et disponibilité             | 0 / 5 |
 | 6. Salaire des livreurs                | 0 / 7 |
@@ -82,11 +82,11 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début |  | À faire |  |
-| [ ] | Formulaire de saisie : date et heure de fin |  | À faire |  |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |  | À faire |  |
-| [ ] | Formulaire de saisie : montant du carburant |  | À faire |  |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |  | À faire |  |
+| [x] | Formulaire de saisie : date et heure de début |  | Fait | `/tournees` |
+| [x] | Formulaire de saisie : date et heure de fin |  | Fait |  |
+| [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |  | Fait |  |
+| [x] | Formulaire de saisie : montant du carburant |  | Fait |  |
+| [x] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |  | Fait | `TourneeModel::create` ; refuse aussi chevauchement et moto en panne |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
@@ -157,4 +157,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | Projet Flight installé, structure MVC, connexion SQLite testée | SGBD : SQLite (projet fourni) au lieu de MySQL/PostgreSQL | Partie 1 : conception de la base |
 | 2026-12-14 | Schéma, `create_tables.sql`, MCD, MLD | Modéliser « le livreur change de moto d'un jour à l'autre » → table `affectation` | Jeu de données de test |
 | 2026-12-14 | `insert_data.sql` : 442 tournées sur 2 mois, pannes | Données cohérentes avec les pannes et les affectations | Saisie des tournées |
+| 2026-12-14 | Formulaire de saisie + contrôles | Règle « pas de changement de moto en cours de journée » | Requêtes de bénéfices |
 | | | | |
