@@ -31,7 +31,7 @@
 | -------------------------------------- | ----------------------------------- |
 | 0. Préparation                         | 4 / 6 |
 | 1. Conception de la base               | 8 / 8 |
-| 2. Jeu de données de test              | 0 / 6 |
+| 2. Jeu de données de test              | 6 / 6 |
 | 3. Saisie des tournées                 | 0 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
 | 5. Pannes et disponibilité             | 0 / 5 |
@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé |  | À faire |  |
-| [ ] | Au moins 4 motos et 4 livreurs |  | À faire |  |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |  | À faire |  |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |  | À faire |  |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |  | À faire |  |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois |  | À faire |  |
+| [x] | Script `insert_data.sql` créé |  | Fait | `database/insert_data.sql` |
+| [x] | Au moins 4 motos et 4 livreurs |  | Fait | 5 motos, 5 livreurs |
+| [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |  | Fait | 2 dépôts, 7 zones, 14 distances |
+| [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |  | Fait | 442 tournées du 02/11 au 07/12/2026 |
+| [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |  | Fait | les 5 livreurs changent de moto selon les jours |
+| [x] | Pannes insérées, dont une qui chevauche deux mois |  | Fait | moto 9012 TBC : 26/11 → 02/12 |
 
 ## 3. Saisie des tournées
 
@@ -156,4 +156,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 |---|---|---|---|
 | 2026-12-14 | Projet Flight installé, structure MVC, connexion SQLite testée | SGBD : SQLite (projet fourni) au lieu de MySQL/PostgreSQL | Partie 1 : conception de la base |
 | 2026-12-14 | Schéma, `create_tables.sql`, MCD, MLD | Modéliser « le livreur change de moto d'un jour à l'autre » → table `affectation` | Jeu de données de test |
+| 2026-12-14 | `insert_data.sql` : 442 tournées sur 2 mois, pannes | Données cohérentes avec les pannes et les affectations | Saisie des tournées |
 | | | | |
