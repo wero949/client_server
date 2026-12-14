@@ -37,7 +37,7 @@
 | 5. Pannes et disponibilité             | 5 / 5 |
 | 6. Salaire des livreurs                | 7 / 7 |
 | 7. Application web (Flight MVC)        | 7 / 7 |
-| 8. Finalisation                        | 0 / 5 |
+| 8. Finalisation                        | 2 / 5 |
 
 ---
 
@@ -142,8 +142,8 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Application testée de bout en bout avec le jeu de données |  | À faire |  |
-| [ ] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` |  | À faire |  |
+| [x] | Application testée de bout en bout avec le jeu de données |  | Fait | toutes les pages + cas d'erreur de saisie |
+| [x] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` |  | Fait | dans `database/` et `docs/` |
 | [ ] | `README.md` : installation, identifiants de test, répartition du travail |  | En cours | installation et identifiants (`a`/`a`) faits ; répartition à compléter |
 | [ ] | Dernier commit poussé avant l'heure limite |  | À faire |  |
 | [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes |  | À faire | relire `database/requetes.sql` ensemble |
@@ -162,4 +162,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | Pannes, disponibilité, taux mensuel | Panne à cheval sur deux mois → recouvrement avec le mois | Salaires |
 | 2026-12-14 | Salaires, paramètres historisés, test des anciens salaires | Garder les anciens salaires corrects → historique avec date d'effet | Routes documentées, navigation |
 | 2026-12-14 | Routes documentées (`docs/ROUTES.md`), accueil avec liens |  | Finalisation : README, test complet, oral |
+| 2026-12-14 | Test de bout en bout, README, guide |  | Compléter l'identification, la répartition, dernier push |
 | | | | |
