@@ -35,7 +35,7 @@
 | 3. Saisie des tournées                 | 5 / 5 |
 | 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
 | 5. Pannes et disponibilité             | 5 / 5 |
-| 6. Salaire des livreurs                | 0 / 7 |
+| 6. Salaire des livreurs                | 7 / 7 |
 | 7. Application web (Flight MVC)        | 0 / 7 |
 | 8. Finalisation                        | 0 / 5 |
 
@@ -116,13 +116,13 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie du versement minimum par moto |  | À faire |  |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée |  | À faire |  |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum |  | À faire |  |
-| [ ] | Règle : 8 % du versement si versement < minimum |  | À faire |  |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application |  | À faire |  |
-| [ ] | Affichage du salaire journalier de chaque livreur |  | À faire |  |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |  | À faire |  |
+| [x] | Saisie du versement minimum par moto |  | Fait | `/parametres` |
+| [x] | Versement du jour = total des recettes de la moto pour la journée |  | Fait |  |
+| [x] | Règle : 25 % du versement si versement ≥ minimum |  | Fait |  |
+| [x] | Règle : 8 % du versement si versement < minimum |  | Fait |  |
+| [x] | Pourcentages (25 % et 8 %) modifiables depuis l'application |  | Fait | `/parametres` |
+| [x] | Affichage du salaire journalier de chaque livreur |  | Fait | `/salaires` |
+| [x] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |  | Fait | historisation par `date_effet` ; `php tests/verif_salaires.php` |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul. → choix retenu : historique avec date d'application.
 
@@ -160,4 +160,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | Formulaire de saisie + contrôles | Règle « pas de changement de moto en cours de journée » | Requêtes de bénéfices |
 | 2026-12-14 | Requêtes 1 à 4 et leurs pages | Ex æquo des tournées les plus rentables → `RANK()` | Pannes et disponibilité |
 | 2026-12-14 | Pannes, disponibilité, taux mensuel | Panne à cheval sur deux mois → recouvrement avec le mois | Salaires |
+| 2026-12-14 | Salaires, paramètres historisés, test des anciens salaires | Garder les anciens salaires corrects → historique avec date d'effet | Routes documentées, navigation |
 | | | | |

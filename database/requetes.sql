@@ -84,3 +84,38 @@ LEFT JOIN  panne p ON p.moto_id = m.id
                   AND p.date_fin   >= mo.debut
 GROUP BY mo.debut, m.id
 ORDER BY mo.debut, m.immatriculation;
+
+-- ------------------------------------------------------------
+--  SALAIRE (Salaire 1)
+-- ------------------------------------------------------------
+
+-- SALAIRE 1. Salaire journalier de chaque livreur
+--    versement  = total des recettes de la moto pour la journée
+--    taux       = taux_haut si versement >= versement minimum de la moto, sinon taux_bas
+--    Les paramètres (taux, minimum) sont ceux EN VIGUEUR le jour concerné
+--    (ligne la plus récente dont date_effet <= jour) -> historique préservé.
+SELECT  x.jour,
+        l.prenom || ' ' || l.nom AS livreur,
+        m.immatriculation        AS moto,
+        x.versement,
+        x.minimum,
+        CASE WHEN x.versement >= x.minimum THEN x.taux_haut ELSE x.taux_bas END AS taux_pct,
+        CAST(ROUND(x.versement *
+            CASE WHEN x.versement >= x.minimum THEN x.taux_haut ELSE x.taux_bas END / 100.0) AS INTEGER) AS salaire
+FROM (
+    SELECT  a.id, a.jour, a.moto_id, a.livreur_id,
+            SUM(t.recette) AS versement,
+            COALESCE((SELECT vm.montant FROM versement_minimum vm
+                      WHERE vm.moto_id = a.moto_id AND vm.date_effet <= a.jour
+                      ORDER BY vm.date_effet DESC LIMIT 1), 0) AS minimum,
+            (SELECT ts.taux_haut FROM taux_salaire ts WHERE ts.date_effet <= a.jour
+             ORDER BY ts.date_effet DESC LIMIT 1) AS taux_haut,
+            (SELECT ts.taux_bas  FROM taux_salaire ts WHERE ts.date_effet <= a.jour
+             ORDER BY ts.date_effet DESC LIMIT 1) AS taux_bas
+    FROM    affectation a
+    JOIN    tournee t ON t.affectation_id = a.id
+    GROUP BY a.id
+) x
+JOIN livreur l ON l.id = x.livreur_id
+JOIN moto    m ON m.id = x.moto_id
+ORDER BY x.jour, livreur;
