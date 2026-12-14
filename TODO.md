@@ -33,7 +33,7 @@
 | 1. Conception de la base               | 8 / 8 |
 | 2. Jeu de données de test              | 6 / 6 |
 | 3. Saisie des tournées                 | 5 / 5 |
-| 4. Requêtes : bénéfices et rentabilité | 0 / 7 |
+| 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
 | 5. Pannes et disponibilité             | 0 / 5 |
 | 6. Salaire des livreurs                | 0 / 7 |
 | 7. Application web (Flight MVC)        | 0 / 7 |
@@ -92,13 +92,13 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | 1. Liste par jour des motos et du livreur correspondant |  | À faire |  |
-| [ ] | 1.a Colonne « kilomètres effectués » |  | À faire |  |
-| [ ] | 1.b Colonne « montant recette » |  | À faire |  |
-| [ ] | 1.c Colonne « montant carburant » |  | À faire |  |
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |  | À faire |  |
-| [ ] | 3. Total du montant bénéfice par jour |  | À faire |  |
-| [ ] | 4. Tournées les plus rentables par jour |  | À faire |  |
+| [x] | 1. Liste par jour des motos et du livreur correspondant |  | Fait | `requetes.sql` n°1 |
+| [x] | 1.a Colonne « kilomètres effectués » |  | Fait |  |
+| [x] | 1.b Colonne « montant recette » |  | Fait |  |
+| [x] | 1.c Colonne « montant carburant » |  | Fait |  |
+| [x] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |  | Fait |  |
+| [x] | 3. Total du montant bénéfice par jour |  | Fait |  |
+| [x] | 4. Tournées les plus rentables par jour |  | Fait | `RANK() OVER (PARTITION BY jour …)`, ex æquo conservés |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet → `database/requetes.sql`.
 
@@ -158,4 +158,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | Schéma, `create_tables.sql`, MCD, MLD | Modéliser « le livreur change de moto d'un jour à l'autre » → table `affectation` | Jeu de données de test |
 | 2026-12-14 | `insert_data.sql` : 442 tournées sur 2 mois, pannes | Données cohérentes avec les pannes et les affectations | Saisie des tournées |
 | 2026-12-14 | Formulaire de saisie + contrôles | Règle « pas de changement de moto en cours de journée » | Requêtes de bénéfices |
+| 2026-12-14 | Requêtes 1 à 4 et leurs pages | Ex æquo des tournées les plus rentables → `RANK()` | Pannes et disponibilité |
 | | | | |

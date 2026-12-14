@@ -1,6 +1,7 @@
 <?php
 use App\Controllers\AccueilController;
 use App\Controllers\AuthController;
+use App\Controllers\RapportController;
 use App\Controllers\TourneeController;
 use App\Middlewares\AuthMiddleware;
 
@@ -16,4 +17,10 @@ Flight::group('', function () {
     // Saisie des tournées (partie 3)
     Flight::route('GET /tournees',  [TourneeController::class, 'index']);
     Flight::route('POST /tournees', [TourneeController::class, 'store']);
+
+    // Rapports 1 à 4 (partie 4)
+    Flight::route('GET /rapports/motos-par-jour', [RapportController::class, 'motosParJour']);
+    Flight::route('GET /rapports/benefice-moto',  [RapportController::class, 'beneficeMoto']);
+    Flight::route('GET /rapports/benefice-jour',  [RapportController::class, 'beneficeJour']);
+    Flight::route('GET /rapports/rentables',      [RapportController::class, 'rentables']);
 }, [new AuthMiddleware()]);
