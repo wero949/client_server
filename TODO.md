@@ -36,7 +36,7 @@
 | 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
 | 5. Pannes et disponibilité             | 5 / 5 |
 | 6. Salaire des livreurs                | 7 / 7 |
-| 7. Application web (Flight MVC)        | 0 / 7 |
+| 7. Application web (Flight MVC)        | 7 / 7 |
 | 8. Finalisation                        | 0 / 5 |
 
 ---
@@ -130,13 +130,13 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Routes définies et documentées |  | À faire |  |
-| [ ] | Page liste journalière motos / livreurs (requête 1) |  | À faire |  |
-| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) |  | À faire |  |
-| [ ] | Page des tournées les plus rentables par jour (requête 4) |  | À faire |  |
-| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes |  | À faire |  |
-| [ ] | Page salaire journalier et page de paramétrage des pourcentages |  | À faire |  |
-| [ ] | Navigation entre les pages (menu) |  | À faire |  |
+| [x] | Routes définies et documentées |  | Fait | `app/config/routes.php` + tableau dans `README.md` |
+| [x] | Page liste journalière motos / livreurs (requête 1) |  | Fait | `/rapports/motos-par-jour` |
+| [x] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) |  | Fait | `/rapports/benefice-moto`, `/rapports/benefice-jour` |
+| [x] | Page des tournées les plus rentables par jour (requête 4) |  | Fait | `/rapports/rentables` |
+| [x] | Pages pannes : saisie, motos disponibles, taux de pannes |  | Fait | `/pannes`, `/pannes/disponibles`, `/pannes/taux` |
+| [x] | Page salaire journalier et page de paramétrage des pourcentages |  | Fait | `/salaires`, `/parametres` |
+| [x] | Navigation entre les pages (menu) |  | Fait | `layout.php` |
 
 ## 8. Finalisation
 
@@ -161,4 +161,5 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 | 2026-12-14 | Requêtes 1 à 4 et leurs pages | Ex æquo des tournées les plus rentables → `RANK()` | Pannes et disponibilité |
 | 2026-12-14 | Pannes, disponibilité, taux mensuel | Panne à cheval sur deux mois → recouvrement avec le mois | Salaires |
 | 2026-12-14 | Salaires, paramètres historisés, test des anciens salaires | Garder les anciens salaires corrects → historique avec date d'effet | Routes documentées, navigation |
+| 2026-12-14 | Routes documentées (`docs/ROUTES.md`), accueil avec liens |  | Finalisation : README, test complet, oral |
 | | | | |
